@@ -1,6 +1,7 @@
 package com.subha;
 
 import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.BeanNameAware;
 import org.springframework.beans.factory.DisposableBean;
@@ -41,8 +42,8 @@ public class CartService implements
 //    Implementing methods of InitializingBean interface
     @Override
     public void afterPropertiesSet() throws Exception {
-        System.out.println("-".repeat(50));
-        System.out.println("-".repeat(50));
+        System.out.println("*".repeat(50));
+        System.out.println("*".repeat(50));
         System.out.println("This is initialization due to InitializingBean Interface");
         map.put(1,"Aman");
         map.put(2,"Rahul");
@@ -52,8 +53,8 @@ public class CartService implements
     // Using PostConstruct
     @PostConstruct
     public void start(){
-        System.out.println("-".repeat(50));
-        System.out.println("-".repeat(50));
+        System.out.println("*".repeat(50));
+        System.out.println("*".repeat(50));
         System.out.println("This is start method used for initialization using @PostConstruct annotation.");
         System.out.println("The reference of paymentService contains "+paymentService);
         map.put(1,"Aman");
@@ -62,13 +63,17 @@ public class CartService implements
     }
 
     public void startBean(){
-        System.out.println("-".repeat(50));
-        System.out.println("-".repeat(50));
+        System.out.println("*".repeat(50));
+        System.out.println("*".repeat(50));
+
         System.out.println("This is startBean method used for initialization.");
         System.out.println("The reference of paymentService contains "+paymentService);
         map.put(1,"Aman");
         map.put(2,"Rahul");
         System.out.println("Bean is ready to use.");
+
+        System.out.println("*".repeat(50));
+        System.out.println("*".repeat(50));
     }
 
     // Custom method
@@ -81,7 +86,6 @@ public class CartService implements
         System.out.println("-".repeat(50));
         map.clear();
         System.out.println("Bean is getting destroyed using DisposableBean Interface.");
-        System.out.println("-".repeat(50));
     }
 
     public void stop(){
@@ -89,5 +93,11 @@ public class CartService implements
         map.clear();
         System.out.println("Bean is getting destroyed using destroyMethod of Bean");
         System.out.println("-".repeat(50));
+    }
+
+    @PreDestroy
+    public void cleanUp(){
+        System.out.println("-".repeat(50));
+        System.out.println("Bean is getting destroyed using @PreDestroy.");
     }
 }
