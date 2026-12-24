@@ -3,6 +3,7 @@ package com.subha;
 import jakarta.annotation.PostConstruct;
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.BeanNameAware;
+import org.springframework.beans.factory.DisposableBean;
 import org.springframework.beans.factory.InitializingBean;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
@@ -11,10 +12,10 @@ import org.springframework.stereotype.Component;
 
 import java.util.HashMap;
 
-@Component
+//@Component
 public class CartService implements
         BeanNameAware,
-        ApplicationContextAware/*,InitializingBean*/ {
+        ApplicationContextAware,InitializingBean, DisposableBean {
 
     @Autowired
     private PaymentService paymentService;
@@ -38,18 +39,32 @@ public class CartService implements
     }
 
 //    Implementing methods of InitializingBean interface
-/*    @Override
+    @Override
     public void afterPropertiesSet() throws Exception {
+        System.out.println("-".repeat(50));
+        System.out.println("-".repeat(50));
         System.out.println("This is initialization due to InitializingBean Interface");
         map.put(1,"Aman");
         map.put(2,"Rahul");
         System.out.println("Bean is ready to use.");
-    }*/
+    }
 
     // Using PostConstruct
     @PostConstruct
     public void start(){
+        System.out.println("-".repeat(50));
+        System.out.println("-".repeat(50));
         System.out.println("This is start method used for initialization using @PostConstruct annotation.");
+        System.out.println("The reference of paymentService contains "+paymentService);
+        map.put(1,"Aman");
+        map.put(2,"Rahul");
+        System.out.println("Bean is ready to use.");
+    }
+
+    public void startBean(){
+        System.out.println("-".repeat(50));
+        System.out.println("-".repeat(50));
+        System.out.println("This is startBean method used for initialization.");
         System.out.println("The reference of paymentService contains "+paymentService);
         map.put(1,"Aman");
         map.put(2,"Rahul");
@@ -59,5 +74,20 @@ public class CartService implements
     // Custom method
     public void getValue(Integer key){
         System.out.println("The corresponding value of key "+key+" is "+map.get(key));
+    }
+
+    @Override
+    public void destroy() throws Exception {
+        System.out.println("-".repeat(50));
+        map.clear();
+        System.out.println("Bean is getting destroyed using DisposableBean Interface.");
+        System.out.println("-".repeat(50));
+    }
+
+    public void stop(){
+        System.out.println("-".repeat(50));
+        map.clear();
+        System.out.println("Bean is getting destroyed using destroyMethod of Bean");
+        System.out.println("-".repeat(50));
     }
 }

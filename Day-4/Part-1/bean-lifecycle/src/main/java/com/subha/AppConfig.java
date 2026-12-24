@@ -14,8 +14,9 @@ public class AppConfig {
     }
 
 //    Making the bean of CartService
-/*    @Bean(initMethod = "start")
+    @Bean(initMethod = "startBean",destroyMethod = "stop")
     public CartService getCartServiceBean(){
+        System.out.println("Bean created.");
         return new CartService();
-    }*/
+    }
 }
