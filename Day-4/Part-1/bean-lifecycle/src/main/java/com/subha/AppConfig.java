@@ -1,8 +1,6 @@
 package com.subha;
 
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.ComponentScan;
-import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.*;
 
 @Configuration
 @ComponentScan("com.subha")
@@ -15,6 +13,8 @@ public class AppConfig {
 
 //    Making the bean of CartService
     @Bean(initMethod = "startBean",destroyMethod = "stop")
+//    @Lazy
+    @Scope("prototype")
     public CartService getCartServiceBean(){
         System.out.println("Bean created.");
         return new CartService();
