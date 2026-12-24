@@ -1,23 +1,28 @@
 package com.subha;
 
+import jakarta.annotation.PostConstruct;
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.BeanNameAware;
 import org.springframework.beans.factory.InitializingBean;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.ApplicationContextAware;
 import org.springframework.stereotype.Component;
 
 import java.util.HashMap;
 
-//@Component
+@Component
 public class CartService implements
         BeanNameAware,
         ApplicationContextAware/*,InitializingBean*/ {
 
+    @Autowired
+    private PaymentService paymentService;
     private HashMap<Integer,String> map=new HashMap<>();
 
     public CartService(){
         System.out.println("CartService instantiated.");
+        System.out.println("The reference of paymentService contains "+paymentService);
     }
 
 //    Implementing methods of ApplicationContextAware interface
@@ -41,16 +46,18 @@ public class CartService implements
         System.out.println("Bean is ready to use.");
     }*/
 
-    // Custom method
-    public void getValue(Integer key){
-        System.out.println("The corresponding value of key "+key+" is "+map.get(key));
-    }
-
-    // If we create the bean using @Configuration and @Bean then we must pass the init
+    // Using PostConstruct
+    @PostConstruct
     public void start(){
-        System.out.println("This is start method used for initialization.");
+        System.out.println("This is start method used for initialization using @PostConstruct annotation.");
+        System.out.println("The reference of paymentService contains "+paymentService);
         map.put(1,"Aman");
         map.put(2,"Rahul");
         System.out.println("Bean is ready to use.");
+    }
+
+    // Custom method
+    public void getValue(Integer key){
+        System.out.println("The corresponding value of key "+key+" is "+map.get(key));
     }
 }
