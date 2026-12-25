@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="orderService" class="com.subha.OrderService">
+        <constructor-arg ref="paymentService"/>
+    </bean>
+
+<!--    <bean id="paymentService" class="com.subha.PaymentService">-->
+<!--        <constructor-arg index="0" value="UPI"/>-->
+<!--        <constructor-arg index="1" value="34"/>-->
+<!--    </bean>-->
+
+    <bean id="paymentService" class="com.subha.PaymentService">
+        <constructor-arg name="type" value="UPI"/>
+        <constructor-arg name="retryCount" value="34"/>
+    </bean>
+
+<!--    <bean id="transferService" class="com.subha.TransferService">-->
+<!--&lt;!&ndash;        Reversing the parameters&ndash;&gt;-->
+<!--        <constructor-arg index="1" value="Rohit"/>-->
+<!--        <constructor-arg index="0" value="Aditya"/>-->
+<!--    </bean>-->
+
+    <bean id="transferService1" class="com.subha.TransferService">
+        <!--        Reversing the parameters-->
+        <constructor-arg name="toAccount" value="Rohit"/>
+        <constructor-arg name="fromAccount" value="Aditya"/>
+    </bean>
+
+<!--    To fix the above add <maven.compiler.parameters>true</maven.compiler.parameters>-->
+<!--    to the properties of pom.xml-->
+</beans>
