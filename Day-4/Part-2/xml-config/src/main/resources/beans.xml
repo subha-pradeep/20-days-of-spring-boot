@@ -3,5 +3,13 @@
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
 
-    <bean id="orderService" class="com.subha.OrderService"/>
+<!--    <bean id="orderService1" class="com.subha.OrderService"/>-->
+<!--    <bean id="orderService2" class="com.subha.OrderService"/>-->
+
+    <bean id="orderService1" class="com.subha.OrderService"/>
+    <bean id="orderService2" class="com.subha.OrderService"/>
+
+<!--    No id's-->
+    <bean class="com.subha.PaymentService"/>
+    <bean class="com.subha.PaymentService"/>
 </beans>

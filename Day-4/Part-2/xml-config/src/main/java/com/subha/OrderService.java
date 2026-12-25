@@ -2,7 +2,7 @@ package com.subha;
 
 public class OrderService {
     public OrderService(){
-        System.out.println("Bean of class OrderService is instantiated.");
+        System.out.println("OrderService bean is instantiated.");
     }
 
     public void placeOrder(){
