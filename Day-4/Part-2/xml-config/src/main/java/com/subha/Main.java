@@ -23,5 +23,13 @@ public class Main {
         for(String x:beanDefinitionNames){
             System.out.println(x);
         }
+
+//        By alias: "basket" is an extra name of cartService1, given in its name attribute
+        CartService bean4 = (CartService) context.getBean("basket");
+        bean4.cart();
+
+//        The id and the alias point to the same object, so == gives true
+        CartService bean5 = context.getBean("cartService1",CartService.class);
+        System.out.println(bean4==bean5);
     }
 }

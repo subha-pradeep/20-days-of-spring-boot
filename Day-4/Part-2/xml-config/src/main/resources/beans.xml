@@ -6,10 +6,17 @@
 <!--    <bean id="orderService1" class="com.subha.OrderService"/>-->
 <!--    <bean id="orderService2" class="com.subha.OrderService"/>-->
 
-    <bean id="orderService1" class="com.subha.OrderService"/>
+    <bean id="orderService1"  class="com.subha.OrderService"/>
     <bean id="orderService2" class="com.subha.OrderService"/>
 
 <!--    No id's-->
     <bean class="com.subha.PaymentService"/>
     <bean class="com.subha.PaymentService"/>
+
+    <bean id="cartService1"
+          name="cart,basket,shoppingCart"
+          class="com.subha.CartService"/>
+    <bean id="cartService2"
+          name="checkOut,trolley"
+          class="com.subha.CartService"/>
 </beans>
