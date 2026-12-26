@@ -6,7 +6,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class PaymentGateway {
 
-    @Value("${payment.type}")
+    @Value("${payment.type:Razorpay}")
     private String type;
     @Value("${payment.retry-count}")
     private Integer retryCount;
